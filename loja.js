@@ -1,6 +1,8 @@
 // Loja: catálogo, sacola (localStorage), medidas na 1ª compra, checkout via WhatsApp.
 // ponytail: sem backend. Pedido vira mensagem no WhatsApp; trocar por API quando tiver gateway de pagamento.
 const WHATSAPP = '5511999999999'; // <- número da loja com DDI+DDD
+// redes no rodapé: preencher com o endereço do perfil; vazio = ícone escondido
+const REDES = { instagram: '', tiktok: '' };
 
 // glb = modelo 3D da calça (provador): de pé, pernas retas, Y pra cima, sem rig (_assets/gerar-calcas). cor = fallback procedural.
 const PRODUTOS = [
@@ -201,6 +203,8 @@ function finalizar(e) {
 
 document.addEventListener('DOMContentLoaded', () => {
   renderCatalogo(); renderSacola();
+  const redes = { whatsapp: `https://wa.me/${WHATSAPP}`, ...REDES };
+  document.querySelectorAll('[data-rede]').forEach(a => { a.href = redes[a.dataset.rede] || '#'; a.hidden = !redes[a.dataset.rede]; });
   document.querySelectorAll('[data-abrir-sacola]').forEach(a => a.onclick = e => { e.preventDefault(); abrirSacola(); });
   document.querySelector('.sacola-fechar').onclick = fecharSacola;
   dlgSacola().onclick = e => { if (e.target === dlgSacola()) fecharSacola(); }; // clique no fundo fecha

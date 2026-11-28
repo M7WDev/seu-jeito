@@ -33,6 +33,8 @@ Landing page de calças para mulheres até 1,55m. HTML/CSS/JS puro, sem build.
 
 - Medidor fora da compra (2026-11-28): a medição saiu do checkout e virou o bloco "Descubra o seu tamanho" (`#medidor`) no fim da seção das pedras. Medidas são opcionais: o pedido só leva a linha de medidas se a cliente mediu. Salvar medidas reajusta os tamanhos sugeridos na coleção. Frase da abertura: "Seu Jeito Singelo, feita para você." (`LINHAS` em abertura.js e o h1).
 
+- Tom (2026-11-28): a marca faz do zero, não "refaz"; e não quer a altura (1,55m) à vista. Ela fica só na pergunta frequente sobre altura. Título, prévia de compartilhamento, rodapé e itens das calças falam em "proporções de quem veste".
+
 ## Decisões
 - Preço único R$ 350 para as 4 calças (2026-11-24, informado pelo usuário).
 - Sem backend: pedido vira mensagem no WhatsApp com itens, dados e medidas. Pix/cartão exige gateway + servidor.
