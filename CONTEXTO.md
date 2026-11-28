@@ -31,6 +31,8 @@ Landing page de calças para mulheres até 1,55m. HTML/CSS/JS puro, sem build.
 
 - Detalhes e barra (2026-11-25): a seção "Barra pronta para quem tem até 1,55m" (#comprimento) saiu a pedido do usuário. Os 4 closes de #detalhes agora são das calças da coleção (cós da reta, bolso da pantalona, pregas da cenoura, botão da cigarrete com SEU JEITO SINGELO), gerados no ChatGPT: `img/detalhe-*.jpg`, originais em `_assets/chatgpt/detalhes`.
 
+- Medidor fora da compra (2026-11-28): a medição saiu do checkout e virou o bloco "Descubra o seu tamanho" (`#medidor`) no fim da seção das pedras. Medidas são opcionais: o pedido só leva a linha de medidas se a cliente mediu. Salvar medidas reajusta os tamanhos sugeridos na coleção. Frase da abertura: "Seu Jeito Singelo, feita para você." (`LINHAS` em abertura.js e o h1).
+
 ## Decisões
 - Preço único R$ 350 para as 4 calças (2026-11-24, informado pelo usuário).
 - Sem backend: pedido vira mensagem no WhatsApp com itens, dados e medidas. Pix/cartão exige gateway + servidor.

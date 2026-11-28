@@ -84,6 +84,24 @@ main > section h2, footer h2 { font-family: var(--editorial); letter-spacing: -.
 }
 @media (prefers-reduced-motion: reduce) { .joia img { animation: none; transition: none; } }
 
+/* medidor (dentro da faixa escura das pedras) */
+.medidor { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 24px; align-items: start; margin-top: clamp(56px, 9svh, 96px); padding-top: clamp(40px, 6svh, 64px); border-top: 1px solid rgb(247 243 238 / .14); }
+.medidor__texto { grid-column: 1 / span 5; }
+.medidor h3 { margin: 0; font: 400 clamp(30px, 3vw, 44px)/1.1 var(--editorial); color: var(--p-inv-ink); }
+.medidor__texto p { margin: 12px 0 0; max-width: 40ch; color: var(--p-inv-muted); }
+.medidor > fieldset, .medidor > .medidas-salvas { grid-column: 7 / -1; }
+.medidor fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+.medidor .campos label { color: var(--p-inv-muted); }
+.medidor .campos .full { grid-column: 1 / -1; }
+.medidor :is(.medidas-camera, .sugestao, .medidas-salvas) { color: var(--p-inv-ink); }
+.medidor .medidas-camera.erro { color: #f0a28f; }
+.medidor .medidas-salvas strong { display: block; font: 400 clamp(26px, 2.4vw, 34px)/1.2 var(--editorial); }
+.medidor .medidas-salvas span { color: var(--p-inv-muted); }
+.medidor .btn--primary { background: var(--p-inv-action); color: var(--p-inv-action-ink); border-color: var(--p-inv-action); }
+.medidor .btn--secondary { background: transparent; color: var(--p-inv-ink); border-color: rgb(247 243 238 / .45); }
+.medidor .editar-medidas { min-height: 44px; border: 0; background: none; color: var(--p-inv-ink); font: inherit; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+@media (max-width: 767px) { .medidor__texto, .medidor > fieldset, .medidor > .medidas-salvas { grid-column: 1 / -1; } }
+
 /* coleção */
 .colecao { padding: clamp(80px, 12svh, 140px) 0 clamp(96px, 16svh, 180px); background: var(--p-bg); }
 .colecao > .wrap > h2 { margin: 0 0 clamp(48px, 9svh, 96px); font: 400 clamp(44px, 8vw, 128px)/1 var(--editorial); letter-spacing: -.02em; }

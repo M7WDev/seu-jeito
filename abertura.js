@@ -8,7 +8,7 @@ new IntersectionObserver(([e]) => raiz.classList.toggle('na-abertura', e.isInter
 
 const semCena = () => raiz.classList.remove('cena-3d', 'cena-pronta');
 
-const LINHAS = [['NÃO É', 'VOCÊ'], ['QUE', 'PRECISA'], ['SE', 'AJUSTAR.']];
+const LINHAS = [['SEU', 'JEITO'], ['SINGELO,', 'FEITA'], ['PARA', 'VOCÊ.']];
 const FONTE = '"Bodoni Moda", "Didot", serif';
 const FOTOS = ['hero', null, 'reta', 'pantalona', 'cenoura', 'cigarrete']; // por parada; a 1 é o manifesto
 const PASSO = 11; // distância entre paradas
@@ -198,7 +198,7 @@ async function cena() {
       const linhas = LINHAS.map(l => l.join(' ')), em = Math.min(meia * 1.84 / Math.max(...linhas.map(larguraEm)), .5);
       linhas.forEach((l, i) => palavra(l, em, 0, PISO + ALT + .2 + em * (2.35 - i * 1.02), i % 2 ? 1 : -1));
     } else {
-      const em = Math.min((meia * .92 - .4) / larguraEm('AJUSTAR.'), .62);
+      const em = Math.min((meia * .84 - .4) / Math.max(...LINHAS.flat().map(larguraEm)), .62);
       LINHAS.forEach(([a, b], i) => { const y = PISO + 2.2 - i * em * 1.12; palavra(a, em, -(.62 + larguraEm(a) * em / 2), y, -1); palavra(b, em, .38 + larguraEm(b) * em / 2, y, 1); });
     }
     const lateral = emPe ? 0 : Math.min(1.75, avp / 2 * camera.aspect * .46);

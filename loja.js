@@ -79,21 +79,21 @@ function fecharSacola() { dlgSacola().close(); }
 function abrirCheckout() {
   fecharSacola();
   const dlg = document.getElementById('checkout');
-  const med = ls.get('medidas');
-  mostrarMedidas(med);
   const cli = ls.get('cliente');
   if (cli) for (const k in cli) dlg.querySelector(`[name=${k}]`) && (dlg.querySelector(`[name=${k}]`).value = cli[k]);
-  if (!med) resetMedicao(dlg.querySelector('form'));
   dlg.showModal();
 }
 
-// com medidas salvas, a etapa some e precisa ficar desabilitada: campo obrigatório escondido trava o envio do pedido
+/* ---------- medidor (depois das pedras): com medidas salvas mostra o tamanho e esconde a medição ---------- */
+const medidor = () => document.getElementById('medidor');
 function mostrarMedidas(med) {
-  const dlg = document.getElementById('checkout'), passo = dlg.querySelector('.passo-medidas');
+  const f = medidor(), passo = f.querySelector('.passo-medidas'), salvas = f.querySelector('.medidas-salvas');
   passo.hidden = passo.disabled = !!med;
-  dlg.querySelector('.medidas-salvas').hidden = !med;
-  if (med) dlg.querySelector('.medidas-salvas span').textContent =
-    `${med.altura} cm · cintura ${med.cintura} · quadril ${med.quadril} · comp. ${med.comprimento}`;
+  salvas.hidden = !med;
+  if (med) {
+    salvas.querySelector('strong').textContent = `Seu tamanho é ${sugerirTamanho(med.cintura)}`;
+    salvas.querySelector('span').textContent = `${med.altura} cm · cintura ${med.cintura} · quadril ${med.quadril} · perna ${med.comprimento}`;
+  }
 }
 
 /* ---------- medidas pela câmera: a cliente só digita a altura ---------- */
@@ -136,7 +136,7 @@ function confirmarMedidas(m, corrigindo = false) {
 }
 function salvarMedidas(m, camera) {
   const med = { ...m, camera };
-  ls.set('medidas', med); registrarCorrecao(camera, med); mostrarMedidas(med);
+  ls.set('medidas', med); registrarCorrecao(camera, med); mostrarMedidas(med); renderCatalogo();
 }
 async function editarMedidas(f) {
   const med = ls.get('medidas'), r = await confirmarMedidas(med, true);
@@ -167,7 +167,7 @@ async function medirPelaCamera(f) {
   } catch (e) {
     if (e.message === 'cancelada') return;
     medCamera = null;
-    // sem câmera: libera os campos pra digitar, senão a cliente fica presa no checkout
+    // sem câmera: libera os campos pra digitar
     f.querySelector('.manual').hidden = false;
     ['cintura', 'quadril', 'comprimento'].forEach(k => (f[k].required = true));
     msg.classList.add('erro');
@@ -184,23 +184,14 @@ function calcSugestao(form) {
 function finalizar(e) {
   e.preventDefault();
   const f = e.target, d = Object.fromEntries(new FormData(f));
-  if (!f.querySelector('.passo-medidas').hidden) {
-    if (!d.cintura) { // ainda não mediu
-      const msg = f.querySelector('.medidas-camera');
-      msg.classList.add('erro'); msg.textContent = 'Meça com a câmera antes de enviar o pedido.';
-      f.querySelector('.medir-btn').focus();
-      return;
-    }
-    ls.set('medidas', { altura: +d.altura, cintura: +d.cintura, quadril: +d.quadril, comprimento: +d.comprimento, camera: medCamera });
-  }
-  const med = ls.get('medidas');
+  const med = ls.get('medidas'); // opcional: só vai no pedido se a cliente usou o medidor
   ls.set('cliente', { nome: d.nome, whats: d.whats, email: d.email, cep: d.cep, endereco: d.endereco });
   const linhas = sacola.map(i => { const p = PRODUTOS.find(p => p.id === i.id); return `• ${i.qtd}x ${p.nome} tam. ${i.tam} — ${brl(p.preco * i.qtd)}`; });
   const total = sacola.reduce((s, i) => s + i.qtd * PRODUTOS.find(p => p.id === i.id).preco, 0);
   const msg = [`Olá! Quero fazer um pedido na Seu Jeito 👖`, '', ...linhas, `Total: ${brl(total)}`, '',
     `Nome: ${d.nome}`, `WhatsApp: ${d.whats}`, `E-mail: ${d.email}`, `Endereço: ${d.endereco} — CEP ${d.cep}`, '',
-    `Medidas: altura ${med.altura} cm, cintura ${med.cintura} cm, quadril ${med.quadril} cm, comprimento ${med.comprimento} cm`,
-    ...(medCamera && ajustou(med) ? [`(A câmera mediu cintura ${med.camera.cintura}, quadril ${med.camera.quadril}, comprimento ${med.camera.comprimento}; a cliente corrigiu.)`] : [])].join('\n');
+    ...(med ? [`Medidas: altura ${med.altura} cm, cintura ${med.cintura} cm, quadril ${med.quadril} cm, comprimento ${med.comprimento} cm`] : []),
+    ...(ajustou(med) ? [`(A câmera mediu cintura ${med.camera.cintura}, quadril ${med.camera.quadril}, comprimento ${med.camera.comprimento}; a cliente corrigiu.)`] : [])].join('\n');
   const pedidos = ls.get('pedidos', []); pedidos.push({ data: new Date().toISOString(), itens: sacola, total }); ls.set('pedidos', pedidos);
   window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`, '_blank');
   sacola = []; salvar();
@@ -215,8 +206,14 @@ document.addEventListener('DOMContentLoaded', () => {
   dlgSacola().onclick = e => { if (e.target === dlgSacola()) fecharSacola(); }; // clique no fundo fecha
   document.querySelectorAll('[data-provar]').forEach(b => b.onclick = () => window.abrirProvador?.(PRODUTOS.find(p => p.id === b.dataset.provar)));
   document.querySelector('.finalizar').onclick = abrirCheckout;
-  const f = document.querySelector('#checkout form');
-  f.onsubmit = finalizar;
+  document.querySelector('#checkout form').onsubmit = finalizar;
+  const f = medidor();
+  mostrarMedidas(ls.get('medidas'));
+  f.onsubmit = e => { // só os campos de digitar enviam o form (a câmera salva pela conferência)
+    e.preventDefault();
+    if (!f.reportValidity()) return;
+    salvarMedidas({ altura: +f.altura.value, ...Object.fromEntries(K_MED.map(k => [k, +f[k].value])) }, null);
+  };
   f.cintura.oninput = () => calcSugestao(f);
   f.querySelector('.medir-btn').onclick = () => medirPelaCamera(f);
   document.querySelector('.editar-medidas').onclick = () => editarMedidas(f);
