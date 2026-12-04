@@ -43,7 +43,7 @@
 <link rel="modulepreload" href="assets/moments/lib.js">
 <link rel="modulepreload" href="assets/moments/photo-chapters/moment.js">
 <link rel="stylesheet" href="medicao.css?v=2">
-<link rel="stylesheet" href="abertura.css?v=10">
+<link rel="stylesheet" href="abertura.css?v=11">
 <link rel="preload" as="image" href="img/modelo-hero.webp">
 <script>
 /* cena 3D só em aparelho que aguenta; senão fica a composição estática */
@@ -68,14 +68,14 @@
 
 .pic { margin: 0; overflow: hidden; border-radius: var(--r-lg); aspect-ratio: 1; }
 .pic--tall { aspect-ratio: 5 / 4; }
-@media (min-width: 1024px) { #tamanhos .pic { aspect-ratio: auto; height: min(415px, 46svh); } }
+/* tabela e foto lado a lado: a foto estica até a altura da tabela, para a seção caber em uma tela */
+@media (min-width: 1024px) { #tamanhos .pic { aspect-ratio: auto; align-self: stretch; } }
 .pic--box { aspect-ratio: 3 / 2; }
 .pic--box img { object-position: 72% 50%; }
 @media (min-width: 1024px) { #duvidas .pic { aspect-ratio: auto; height: min(660px, calc(100svh - var(--padt) - var(--padb) - 24px)); } }
 @media (min-width: 640px) { #detalhes:not(.is-live) .mo-ph__pic > img { max-height: 40svh; } }
 .pic img { width: 100%; height: 100%; object-fit: cover; }
-@media (max-width: 1023px) { #tamanhos .rows { grid-column: 1 / -1; } #tamanhos .pic { grid-column: span 6; aspect-ratio: 1; } }
-@media (max-width: 639px) { #tamanhos .pic { grid-column: span 6; } #tamanhos .pic--tall { grid-column: 1 / -1; } }
+@media (max-width: 1023px) { #tamanhos :is(.tabela, .tabela__dica, .pic) { grid-column: 1 / -1; } #tamanhos .pic { aspect-ratio: 3 / 2; } }
 /* photo-chapters parado (movimento reduzido ou tela baixa): as quatro fotos numa linha a 1024, mais baixas no celular */
 @media (min-width: 1024px) and (max-width: 1279px) { #detalhes:not(.is-live) .mo-ph__list { grid-template-columns: repeat(4, 1fr); } }
 @media (max-width: 639px) { #detalhes:not(.is-live) .mo-ph__pic > img { aspect-ratio: 2 / 1; } main > #detalhes:not(.is-live) { min-height: calc(2 * 100lvh); } }
@@ -355,7 +355,7 @@ dialog.sacola:not([open]) { transform: translateX(100%); opacity: 1; }
         <p>Cada tamanho tem nome de pedra e foi criado por nós, a partir das proporções de quem veste. Em "Descubra o seu tamanho" você informa a altura, a câmera mede o resto e o site sugere o tamanho.</p>
       </div>
       <div class="grid grid--top">
-        <div class="tabela span-12" tabindex="0" role="region" aria-label="Tabela de tamanhos, role para o lado se faltar espaço">
+        <div class="tabela span-8" tabindex="0" role="region" aria-label="Tabela de tamanhos, role para o lado se faltar espaço">
           <table>
             <caption class="sr-only">Medidas de cada tamanho, em centímetros</caption>
             <thead><tr><th scope="col">Tamanho</th><th scope="col">Cintura <small>cm</small></th><th scope="col">Quadril <small>cm</small></th><th scope="col">Comprimento <small>cm</small></th><th scope="col">Gancho <small>cm</small></th><th scope="col">Altura do joelho <small>cm</small></th></tr></thead>
@@ -368,8 +368,7 @@ dialog.sacola:not([open]) { transform: translateX(100%); opacity: 1; }
           </table>
         </div>
         <p class="tabela__dica span-12">Deslize a tabela para o lado para ver todas as medidas.</p>
-        <figure class="pic pic--tall span-5 start-5"><img src="img/tecidos.jpg?v=2" srcset="img/tecidos-640.jpg 640w, img/tecidos.jpg?v=2 1600w" sizes="(max-width: 639px) 100vw, 50vw" alt="Quatro calças dobradas, terracota, bege, marrom e preta, com botões no cós" loading="lazy" data-source="client" data-subject="as cores das calças" width="1446" height="1087"></figure>
-        <figure class="pic span-3 start-10"><img src="img/offwhite.jpg" srcset="img/offwhite-640.jpg 640w, img/offwhite.jpg 1600w" sizes="(max-width: 639px) 100vw, 50vw" alt="Cós de uma calça off-white de perto, com botão e passante" loading="lazy" data-source="client" data-subject="cós off-white" width="1036" height="1028"></figure>
+        <figure class="pic span-4 start-9"><img src="img/tecidos.jpg?v=2" srcset="img/tecidos-640.jpg 640w, img/tecidos.jpg?v=2 1600w" sizes="(max-width: 639px) 100vw, 50vw" alt="Quatro calças dobradas, terracota, bege, marrom e preta, com botões no cós" loading="lazy" data-source="client" data-subject="as cores das calças" width="1446" height="1087"></figure>
       </div>
     </div>
   </section>

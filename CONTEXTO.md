@@ -39,6 +39,8 @@ Landing page de calças para mulheres até 1,55m. HTML/CSS/JS puro, sem build.
 
 - Provador em pé (2026-12-04): no celular em pé muitas câmeras mandam imagem deitada (1280x720). O provador agora faz o mesmo que a medição: pede 9:16, recorta a faixa central (`cortar`/`fonte`), manda esse recorte ao Pose e mostra o vídeo com object-fit cover numa caixa 9:16 que cabe na tela (`#provador .cam`, var --ar). Testado com câmera falsa deitada, em pé e webcam de PC.
 
+- #tamanhos (2026-12-04): tabela (span-8) e a foto de tecidos (span-4) lado a lado. A partir de 1280 px o kit prende cada seção a uma tela de altura (--h) e o que passa disso cobre a seção seguinte; a primeira versão da tabela, com duas fotos embaixo, fez isso com as perguntas. A foto do cós off-white saiu. Conferir sempre com overflow: nenhuma imagem da seção abaixo do topo da seguinte (script de medida: altura da seção x fundo das fotos).
+
 ## Decisões
 - Preço único R$ 350 para as 4 calças (2026-11-24, informado pelo usuário).
 - Sem backend: pedido vira mensagem no WhatsApp com itens, dados e medidas. Pix/cartão exige gateway + servidor.
