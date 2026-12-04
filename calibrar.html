@@ -45,7 +45,7 @@ th { font-weight: 500; color: var(--muted); }
 #fator th, #fator td { white-space: normal; }
 pre { white-space: pre-wrap; word-break: break-word; background: var(--ink); color: var(--bg); padding: var(--s-4); border-radius: var(--r-sm); overflow-x: auto; font-size: 14px; }
 </style>
-<link rel="stylesheet" href="medicao.css?v=1">
+<link rel="stylesheet" href="medicao.css?v=2">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 </head>
 <body>
@@ -109,7 +109,7 @@ pre { white-space: pre-wrap; word-break: break-word; background: var(--ink); col
   </div>
 </dialog>
 
-<script type="module" src="provador.js?v=9"></script>
+<script type="module" src="provador.js?v=10"></script>
 <script>
 const K = ['cintura', 'quadril', 'comprimento'], NOME = { cintura: 'Cintura', quadril: 'Quadril', comprimento: 'Perna' };
 const ler = () => { try { return JSON.parse(localStorage.getItem('calibracao')) || []; } catch { return []; } };

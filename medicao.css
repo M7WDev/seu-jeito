@@ -20,6 +20,9 @@ dialog::backdrop { background: rgb(44 36 29 / .45); transition: background 260ms
 .cam canvas { z-index: 1; }
 .cam .status { position: absolute; inset: auto 16px 16px; margin: 0; text-align: center; color: #fff; background: rgb(0 0 0 / .55); padding: var(--s-3) var(--s-4); border-radius: var(--r-sm); z-index: 2; }
 .cam .status:empty { display: none; }
+/* provador: a caixa segue a proporção do que o Pose vê (em pé 9:16) e nunca passa da tela; o vídeo é cortado igual ao recorte */
+#provador .cam { aspect-ratio: var(--ar, 3 / 4); width: min(100%, calc(60dvh * var(--ar, .75))); margin-inline: auto; }
+#provador .cam video { object-fit: cover; }
 #provador > p, #medicao .dica { padding: var(--s-4) var(--s-6) var(--s-5); color: var(--muted); font-size: var(--t-small); }
 #medicao { width: min(560px, calc(100% - 32px)); }
 #medicao .dlg-head { gap: var(--s-3); }

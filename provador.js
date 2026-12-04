@@ -144,10 +144,11 @@ window.abrirProvador = async function (p) {
     await carregarLibs();
     const [malha, stream] = await Promise.all([
       carregarMalha(p),
-      navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user', width: { ideal: 720 }, height: { ideal: 1280 } } }),
+      navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user', width: { ideal: 720 }, height: { ideal: 1280 }, aspectRatio: { ideal: 9 / 16 } } }),
     ]);
     video.srcObject = stream; video.hidden = false; await video.play();
-    montarCena(malha, canvas, video.videoWidth, video.videoHeight);
+    cortar(video.videoWidth, video.videoHeight); // celular em pé com câmera deitada: só a faixa do meio, igual à medição
+    montarCena(malha, canvas, corte.w, corte.h);
     garantirPose(); modo = 'provar';
     status.textContent = 'Afaste-se até o corpo inteiro aparecer.';
     rodando = true; loop();
@@ -159,7 +160,7 @@ window.abrirProvador = async function (p) {
 };
 
 function montarCena(malha, canvas, W, H) {
-  document.querySelector('#provador .cam').style.aspectRatio = `${W}/${H}`;
+  const caixa = document.querySelector('#provador .cam'); caixa.style.aspectRatio = `${W}/${H}`; caixa.style.setProperty('--ar', W / H);
   ['t', 'r', 's', 'y'].forEach(k => m[k] = new THREE.Matrix4()); v3.v = new THREE.Vector3();
   // o canvas visível é 2D (compositor: recorta a roupa na silhueta e apaga os braços); o 3D vai num canvas à parte
   canvas.width = W; canvas.height = H; ctx = canvas.getContext('2d');
@@ -178,7 +179,11 @@ function montarCena(malha, canvas, W, H) {
   skinned = autoRig(malha); scene.add(skinned);
 }
 
-async function loop() { if (!rodando) return; await pose.send({ image: video }); requestAnimationFrame(loop); }
+async function loop() {
+  if (!rodando) return;
+  fonte.getContext('2d').drawImage(video, corte.x, 0, corte.w, corte.h, 0, 0, corte.w, corte.h);
+  await pose.send({ image: fonte }); requestAnimationFrame(loop);
+}
 
 function ponto(lm, i, W, H) {
   const alvo = { x: lm[i].x * W, y: lm[i].y * H }, s = suave[i] || alvo;
@@ -227,7 +232,7 @@ function compor(r, W, H, ok) {
   apagarBracos(r.poseLandmarks, W, H);
 }
 
-function desenhar(r, W = video.videoWidth, H = video.videoHeight) {
+function desenhar(r, W = fonte?.width || video.videoWidth, H = fonte?.height || video.videoHeight) {
   const status = document.querySelector('#provador .status'), lm = r.poseLandmarks;
   // de lado uma perna some atrás da outra: exige só quadris + pelo menos um joelho/tornozelo de cada lado razoáveis
   const ok = lm && lm[23].visibility > .5 && lm[24].visibility > .5 && [25, 26, 27, 28].every(i => lm[i].visibility > .25);
