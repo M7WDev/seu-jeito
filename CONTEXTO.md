@@ -35,6 +35,8 @@ Landing page de calças para mulheres até 1,55m. HTML/CSS/JS puro, sem build.
 
 - Tom (2026-11-28): a marca faz do zero, não "refaz"; e não quer a altura (1,55m) à vista. Ela fica só na pergunta frequente sobre altura. Título, prévia de compartilhamento, rodapé e itens das calças falam em "proporções de quem veste".
 
+- Tabela de tamanhos (2026-12-04, da marca): Safira 72/88/94/24/47, Esmeralda 78/94/95/25/53, Rubi 84/100/96/27/59, Turmalina 90/106/97/28/65 (cintura, quadril, comprimento, gancho, altura do joelho, em cm). Está no index.html (#tamanhos) e em `TABELA` (loja.js). A sugestão usa só a cintura: o tamanho mais próximo, empate vai para o maior (limites 75, 81 e 87). As faixas antigas (até 69, 70 a 77...) saíram.
+
 ## Decisões
 - Preço único R$ 350 para as 4 calças (2026-11-24, informado pelo usuário).
 - Sem backend: pedido vira mensagem no WhatsApp com itens, dados e medidas. Pix/cartão exige gateway + servidor.

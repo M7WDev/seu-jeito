@@ -13,8 +13,15 @@ const PRODUTOS = [
 ];
 // tamanhos da marca, do menor ao maior (equivalem a PP, P, M e G)
 const TAMANHOS = ['Safira', 'Esmeralda', 'Rubi', 'Turmalina'];
-// cintura em cm -> tamanho. ponytail: tabela única p/ todos os modelos; por modelo quando a modelagem divergir
-const TABELA_CINTURA = { Safira: 0, Esmeralda: 70, Rubi: 78, Turmalina: 86 }; // cintura mínima (cm) de cada tamanho
+// medidas de cada tamanho em cm (a mesma tabela da seção "Nossa tabela de tamanhos" do index.html).
+// Hoje só a cintura decide a sugestão: vale o tamanho de cintura mais próximo e, no meio do caminho, o maior.
+// shortcut: quadril e gancho ficam só na tabela; usar o quadril na sugestão se quem tem quadril largo reclamar do caimento.
+const TABELA = {
+  Safira:    { cintura: 72, quadril: 88,  comprimento: 94, gancho: 24, joelho: 47 },
+  Esmeralda: { cintura: 78, quadril: 94,  comprimento: 95, gancho: 25, joelho: 53 },
+  Rubi:      { cintura: 84, quadril: 100, comprimento: 96, gancho: 27, joelho: 59 },
+  Turmalina: { cintura: 90, quadril: 106, comprimento: 97, gancho: 28, joelho: 65 },
+};
 
 const brl = v => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 const ls = {
@@ -26,9 +33,7 @@ const NOME_ANTIGO = { PP: 'Safira', P: 'Esmeralda', M: 'Rubi', G: 'Turmalina' };
 let sacola = ls.get('sacola', []).map(i => ({ ...i, tam: NOME_ANTIGO[i.tam] || i.tam })).filter(i => PRODUTOS.some(p => p.id === i.id));
 
 function sugerirTamanho(cintura) {
-  let t = TAMANHOS[0];
-  for (const [tam, min] of Object.entries(TABELA_CINTURA)) if (cintura >= min) t = tam;
-  return t;
+  return TAMANHOS.reduce((melhor, t) => Math.abs(TABELA[t].cintura - cintura) <= Math.abs(TABELA[melhor].cintura - cintura) ? t : melhor);
 }
 
 /* ---------- catálogo ---------- */
